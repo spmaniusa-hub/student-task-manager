@@ -5,6 +5,7 @@ This document summarizes all technical work completed so far in the `student-tas
 ---
 
 ## 1. Documentation (`README.md`)
+
 - Created project documentation in `README.md` covering:
   - Project overview and **planned** features
   - Technology stack (`HTML`, `CSS`, `JavaScript`, `Node.js`, `Express.js`, `SQLite` with `better-sqlite3`, `bcryptjs`, `express-session`, `dotenv`, `cors`)
@@ -20,6 +21,7 @@ This document summarizes all technical work completed so far in the `student-tas
 ---
 
 ## 2. Database Setup (`db.js`)
+
 - Implemented the SQLite database module in `db.js` using CommonJS (`require`):
   - Uses `path.join(__dirname, 'student_tasks.db')` to resolve the database path relative to the project root
   - Opens/creates `student_tasks.db` with `better-sqlite3`
@@ -31,6 +33,7 @@ This document summarizes all technical work completed so far in the `student-tas
 ---
 
 ## 3. Backend Server Setup (`server.js`)
+
 - Implemented the Express server in `server.js` using CommonJS (`require`):
   - Loads environment variables with `require('dotenv').config()`
   - Imports `express`, `cors`, `express-session`, and the existing `./db` connection
@@ -56,6 +59,7 @@ This document summarizes all technical work completed so far in the `student-tas
 ---
 
 ## 4. Version Control & GitHub Push
+
 - Added remote `origin` pointing to `https://github.com/spmaniusa-hub/student-task-manager.git`
 - Verified `.gitignore` excludes `node_modules/`, `.env`, and `*.db`
 - Pushed commits to `origin/main`:
@@ -66,6 +70,7 @@ This document summarizes all technical work completed so far in the `student-tas
 ---
 
 ## 5. Activity & Work Logs (`PROMPTS.md`, `WORK.md`)
+
 - Created `PROMPTS.md` recording the sequence of prompts and actions taken
 - Created `WORK.md` summarizing all completed deliverables
 
