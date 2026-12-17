@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const session = require('express-session');
+const bcrypt = require('bcryptjs');
 const db = require('./db');
 
 const app = express();
@@ -40,6 +41,82 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     message: 'Student Task Manager backend server is running.'
   });
+});
+
+// User registration route
+app.post('/api/register', async (req, res) => {
+  try {
+    const { name, email, password } = req.body || {};
+
+    // Check that all required fields are provided
+    if (
+      typeof name !== 'string' ||
+      typeof email !== 'string' ||
+      typeof password !== 'string'
+    ) {
+      return res.status(400).json({
+        message: 'Name, email, and password are required.'
+      });
+    }
+
+    // Clean up name and email
+    const cleanName = name.trim();
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!cleanName || !cleanEmail || !password) {
+      return res.status(400).json({
+        message: 'Name, email, and password cannot be empty.'
+      });
+    }
+
+    // Validate email format
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(cleanEmail)) {
+      return res.status(400).json({
+        message: 'Please provide a valid email address.'
+      });
+    }
+
+    // Validate password length
+    if (password.length < 8) {
+      return res.status(400).json({
+        message: 'Password must be at least 8 characters long.'
+      });
+    }
+
+    // Check if email is already registered (better-sqlite3 queries are synchronous)
+    const existingUser = db
+      .prepare('SELECT id FROM Users WHERE email = ?')
+      .get(cleanEmail);
+
+    if (existingUser) {
+      return res.status(409).json({
+        message: 'An account with this email already exists.'
+      });
+    }
+
+    // Hash the password before saving
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    // Insert the new user using a parameterized query
+    const result = db
+      .prepare('INSERT INTO Users (name, email, password_hash) VALUES (?, ?, ?)')
+      .run(cleanName, cleanEmail, passwordHash);
+
+    return res.status(201).json({
+      message: 'User registered successfully.',
+      user: {
+        id: result.lastInsertRowid,
+        name: cleanName,
+        email: cleanEmail
+      }
+    });
+  } catch (error) {
+    console.error('Registration error:', error);
+    return res.status(500).json({
+      message: 'An unexpected server error occurred.'
+    });
+  }
 });
 
 // Start the server
