@@ -1,0 +1,81 @@
+Act as a senior software developer. Create a concise, professional and beginner-friendly `README.md` for my full-stack project - Student Task Manager.
+
+ Project overview
+A web application where students can register, log in and manage their personal tasks.
+
+Technology stack
+- Frontend: HTML, CSS, JavaScript
+- Backend: Node.js, Express.js
+- Database: SQLite with better-sqlite3
+- Authentication: bcryptjs and express-session
+- Configuration: dotenv
+- CORS: cors
+- Tools: Antigravity, Git and GitHub
+
+Features
+- User registration, login and logout
+- Protected dashboard
+- Add, view, edit and delete tasks
+- Mark tasks as pending or completed
+- Search and filter tasks
+- Dashboard task summary
+
+ Database
+Users:id (Primary Key), name, email, password_hash.
+
+Tasks:id (Primary Key), user_id (Foreign Key), title, description, status, created_at.
+
+Users must only access their own tasks. Use the logged-in session to identify task ownership.
+
+Project structure
+Use this exact structure. Keep all frontend files directly inside `public`.
+
+student-task-manager/
+- public/
+  - index.html
+  - dashboard.html
+  - style.css
+  - auth.js
+  - dashboard.js
+- db.js
+- server.js
+- .env
+- .env.example
+- .gitignore
+- README.md
+- package.json
+- package-lock.json
+
+Include in README
+1. Project description and features.
+2. Technology stack.
+3. Folder structure.
+4. Database design and relationships.
+5. Application workflow (registration to logout).
+6. API endpoints and their purpose:
+   - POST /api/register
+   - POST /api/login
+   - POST /api/logout
+   - GET /api/me
+   - GET /api/tasks
+   - POST /api/tasks
+   - PUT /api/tasks/:id
+   - DELETE /api/tasks/:id
+7. Environment variables: PORT=3000 and SESSION_SECRET.
+8. Installation commands:
+   - npm init -y
+   - npm install express cors better-sqlite3 bcryptjs express-session dotenv
+9. How to start the backend using `node server.js`.
+10. Explain that the frontend runs using Live Server. Its port may differ between computers, so the actual frontend origin must be configured correctly for CORS. Do not hardcode a universal frontend port.
+11. Basic Git and GitHub workflow.
+12. Development phases and testing checklist.
+
+### Constraints
+- Use simple English suitable for beginners.
+- Do not add React, Angular, Vue, MongoDB or extra technologies.
+- Do not create additional files or folders.
+- Do not generate application source code.
+- Clearly mark features as planned, not completed.
+- Keep the README concise and well organised.
+
+Return only the complete Markdown content, ready to save as `README.md`.

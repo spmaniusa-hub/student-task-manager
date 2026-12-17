@@ -1,0 +1,861 @@
+Javascript--> Programming language
+Node.js --> it is a cross-platform JavaScript runtime environment that allows JS to execute outside the web browser.
+
+npm --> npm stand for Node Package Manager.It is the Package manager commonly used with Node.js to install, manage and share JS Packages.
+
+npm init -y --> Package.json gets created and it is like the identity card and configuration file of our project.It tells npm important information
+about the project and which Packages and scripts it uses.
+
+Package --> example of express which helps to  create the backend server.
+Dependency --> A dependency is an external pacakge that our prject relies on to perform funstionality. like Express become one of our project's dependencies.
+
+
+node_modules --> this is a directory where npm install the Packages and their dependencies for a project
+
+Express.js --> Express is a framework of node.js which helps to create the backend server.
+
+Express help us to handle the HTTPS requests :
+
+GET /api/students
+POST /api/students
+GET /api/tasks
+DELETE /api/tasks/5
+
+These are the exmaples of API routes.
+
+route --> A route defines how a server reponds when a request reached a particular HTTP method (GET/POST/PUT/DELETE) and URL Path.
+
+app.get('/student',(req,res) => { 
+    res.send('Student List');
+});
+
+Javasript Module -->  A module is a reusable unit of code that can share fuctions, variables, classes or 
+other values with other parts of a program.
+
+Two important CommonJS terms :
+ 1. module.exports - it share something from file.
+ 2. require() - loads something from another file or package.
+
+ES Module: 
+    import {add} from './math.js'
+    export {add}
+
+Arrow Funnctions --> An arrow function is a shorter way to write a javascript function expression. it uses the arrow symbol =>
+
+define v/s calling --> 
+
+const sayHello = () => {
+    consol.log('Hello');
+}; // defining a function
+
+sayHello // calling a function;
+
+Synchronous vs Asynchronous : 
+
+Synchronous programming means instructions execute in sequence. The next statement in current execution flow waits for the previous statement to finish.
+Asynchronous programming allows an application to start an operation that may take time and continue with other available work while waiting for the result.
+
+setTimeout() --> setTimeout is a javascript function that schedules another function to run after a specified delay, measured in milliseconds.
+
+1000 ms = 1 sec
+2000 ms = 2 sec
+
+it accepts 2 arguements :
+A callback function 
+A delay in milliseconds
+
+callback --> A callback is a function passed as an arguement to another function so that the receiving function can execute it.
+
+callback hell --> callback hell occurs when multiple callbaks are nested inside one another, making code difficult to read and maintain.
+
+Promise -->  A promise is a javascript object that represents the future result of an operation that may succees or fail.
+
+three states 
+
+pending
+fulfilled/success
+Rejected.
+
+class,object and constructor  --> 
+class is like a blueprint or design.
+An object is an actual instance created using the blueprint.
+A constructor is aspecial mechanism to create and initailze the object.
+
+const myPromise = new Promise()
+
+fetch() --> We can directly use fetch and handle its Promise using .then() or async/wait
+
+using an API with fetch()
+
+fetch () --> It is an in-built JS function used to send HTTP request to server and receive its response.
+HTTP methods
+
+GET
+POST
+PUT 
+DELETE
+
+.then() and .cathc()
+
+async and await --> 
+
+-----------------------
+
+Database : An organised collection of information stored so that we can easily access, manage, retrieve, update and delete that information.
+
+DBMS --> Database Management System.
+
+Software that allows us to create, store, organise, retrieve, update and delete the information in databse.
+
+SQLite
+MySQL
+PostgresSQL
+Oracle Database
+Microsoft SQL Server.
+
+RDBMS -->  Relational Database Management system.
+
+A type of DBMS that stores information in tables consiting of rows amd columns, and allows relationship to be created between tables.
+
+Table -->  A structre in a database used to store information in rows and columns
+
+rows --> A single complete record in a table.
+
+columns --> A field that represents one particular type of information stored in a table.
+
+
+Table name --> students
+
+id(PK)   name   course_id(FK)     email
+1   Alice       101               Alice@example.com
+2   John        201               John@example.com  
+3   Bob         301               Bob@example.c4m
+4   Somya       301               somya@example.com
+
+
+Table name --> Course
+
+id(PK)   name          course_duration      
+101     Python         3 months
+201     Javascript     4 months    
+301     Java           5 months      
+
+Primary Key --> A columns or combination columns that uniquely identifies each record in a table.
+
+--> PK must be unique
+--> it can't contain NULL value. NULL means a value is missing or unknown
+
+Foreign Key --> A column in one table that refers to a Primary key or another candidate key in a related table.
+
+Relationpships --> A connection between tables using related columns usaully PK and FK
+
+A. one-to-one Relationpship --> One record in the first table is associated with one record in second table.
+B. one-to-many Relationpship --> One record in the first table is associated with many record in second table.
+c. many-to-many Relationpship --> many record in the first table is associated with one record in second table.
+
+
+SQL --> Structured Query Language.It is a langauge used to  create, retrieve, update and delete data in relational database.
+
+select * from students; // this query means display all the columns and all the records from Student Table.
+select name, email from students;// dtabase will retrieve only 2 colunms(name and email) from student Table.
+select * from  student where course_id = 301; // where keyword is used to apply a condition.
+
+BASIC CRUD Operation --> 
+Create --> Add --> SQL : INSERT
+
+Read --> View --> SQL : select
+
+UPDATE --> change/modify --> SQL: UPDATE
+
+Delete --> Remove --> SQL : DELETE
+
+1. Create a Record - Insert  : used to add a new record
+
+SELECT max(id) from students; //4 
+INSERT INTO students (id,name,course_id,email) values (5, 'David', 201, 'David@example.com');
+
+2. Read Records - select : Used to retrieve or display information
+
+SELECT * from students;
+
+select * from  student where course_id = 301;
+
+written order  : Select --> FROM --> where
+Logical execution Order :  From --> where --> Select 
+
+
+ FROM --> JOIN/ON --> WHERE --> GROUPBY --> HAVING --> SELECT --> DISTINCT  --> ORDER BY --> LIMIT/OFFSET 
+
+
+ 3. UPDATE a Record :  UPDATE 
+
+UPDATE students set course_id = 101 where id = 2 ;
+
+COMMIT; // save your change permanently
+
+UPDATE students set course_id = 101 ; 
+
+ROLLBACK ; // cancel the changes
+Logical execution Order :  UPDATE students  --> where id = 2 --> set course_id = 101
+
+4.  DELETE a record - DELETE 
+
+DELETE from students where id = 4;
+select * from students where id = 4;
+
+COMMIT;
+
+DELETE from students;
+
+Logical execution Order : From students --> WHERE --> DELETE matching row
+
+DELETE : Removes the data  with condition but keeps the table
+TRUNCATE :  Removes the data, but keeps the table
+DROP : Remove the enitre table.
+
+
+SQL v/s NoSQL 
+
+SQL --> RDBMS (Relation DB--> Tables)
+NoSQL -->  DB that use diff data models , such as documents, key-value pair or Graph(NEO4j)
+
+conct student = {id : 1, name : 'Alice', course : 'Python'}
+
+MangoDB --> BSON documents
+
+select * from students where age > 21 ;
+
+db.students.find({age: {$gt : 21}});
+
+
+NEO4j --> Graph 
+Redis  --> key-value
+
+
+JOIN -->  An SQL operation used to combine related data from two or more tables based on a matching columns.
+
+INNER JOIN --> Return records with matching values in both table
+LEFT JOIN  --> Return all records from the left table and only matching records from right tbale.
+RIGHT JOIN --> Return all records from the right table and only matching records from left tbale.
+FULL OUTER JOIN -->  Return ,atching and non matching records from the the tables.
+
+
+Table name --> students
+
+id(PK)   name   course_id(FK)     email
+1   Alice       101               Alice@example.com
+2   John        201               John@example.com  
+3   Bob         301               Bob@example.c4m
+4   Somya       301               somya@example.com
+
+
+Table name --> Course
+
+id(PK)   name          course_duration      
+101     Python         3 months
+201     Javascript     4 months    
+301     Java           5 months      
+
+
+SELECT s.name AS student_name , c.name AS  course_name
+
+from student  As s INNER JOIN course As c
+
+ON s.course_id = c.id;  
+
+student_name  course_name
+Alice           Python
+John            Javascript
+Bob             Java
+Somya           Java
+
+Create a Table :
+
+CREATE TABLE students (
+
+    id INT Primary Key,
+    name VARCHAR(100),
+    course_id INT ,
+    email VARCHAR(150),
+    gender CHAR(1)
+);
+
+VARCHAR : variable- length text 
+
+gender (M/F) CHAR  :  
+
+select * from students;
+
+INSERT INTO Courses 
+(id, name,courses_durattion)
+VALUES
+(101, 'Python', '3 months');
+
+201, 'JavaScript', '4 months'
+301, 'Java', '5 months'
+401, 'Data Science', '6 months'
+SELECT * FROM courses;
+
+INSERT INTO courses
+(id, name, course_duration)
+VALUES
+(101, 'Python', '3 months');
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    course_id INTEGER,
+    email VARCHAR(150) UNIQUE,
+    FOREIGN KEY (course_id) REFERENCES courses(id)
+);
+
+INSERT INTO students
+(id, name, course_id, email)
+VALUES
+(1, 'Alice', 101, 'alice@example.com');
+2, 'John', 201, 'john@example.com'
+3, 'Bob', 301, 'bob@example.com
+4, 'Somya', 301, 'somya@example.com'
+5, 'David', NULL, 'david@example.com'
+
+SELECT * FROM students;
+
+SELECT * FROM students where course_id = 301;
+SELECT *
+FROM students
+WHERE id = 2;
+SELECT name, email
+FROM students;
+
+SELECT * FROM students where name like 'S%';
+
+-- Like is used in sql for pattern matching
+
+SELECT * FROM students where course_id is NULL;
+
+SELECT * FROM students ORDER BY name DESC;
+
+-- ORDER BY sorts the result. 
+-- ASC means ascending order. DESC for descending.
+
+
+
+-- Aggregate FUnctions
+
+SELECT count(id) AS count_of_ID FROM students; -- count the number of rows
+SELECT MAX(id) AS max_ID FROM students; --  maximum of ID
+SELECT MIN(id) AS min_ID FROM students; --  minimum of ID
+SELECT SUM(id) AS sum_ID FROM students; --  SUM of ID
+SELECT AVG(id) AS average_id FROM students; --  SUM of ID
+
+select count(DISTINCT course_id) from students;
+
+-- count() : It counts non-null values.
+-- count(distinct) : It counts unique non-null values.
+
+UPDATE students set course_id = 101 where id = 2;
+
+UPDATE students set name = 'John Smith',
+email = 'john.smith@example.com' where id = 2;
+
+UPDATE students
+SET course_id = 101
+WHERE id = 2;
+
+-- RIGHT JOIN : The institute want a report of all the courses,, including courses in which no student has enrolled
+
+Select s.name as student_name , c.name as course_name
+from students as s LEFT JOIN 
+courses as c ON s.course_id = c.id;
+
+student_name	course_name
+Alice	Python
+John Smith	JavaScript
+Bob	Java
+Somya	Java
+		Data Science
+
+-- FULL JOIN : The institute want complete report.
+
+Select s.name as student_name , c.name as course_name
+from students as s FULL OUTER JOIN 
+courses as c ON s.course_id = c.id;
+
+student_name	course_name
+Alice	Python
+John Smith	JavaScript
+Bob	Java
+Somya	Java
+David	NULL
+NULL	Data Science
+10:14 PM
+SELECT * FROM students where name like '_a%';
+
+-- Like is used in sql for pattern matching
+
+-- %e --> ends with e
+
+-- %a% --> name must contain the letter 'a' anywhere (begnining, middle or end)
+
+-- _a% --> name have a as their secon character.
+
+SQLITE 
+
+
+
+
+SELECT * FROM students where name like '_a%';
+
+-- Like is used in sql for pattern matching
+
+-- %e --> ends with e
+
+-- %a% --> name must contain the letter 'a' anywhere (begnining, middle or end)
+
+-- _a% --> name have a as their secon character.
+
+---------------
+Full stack Flow 
+
+Frontend(HTML/CSS/app.js) <--- fetch API/http req ---> Backend (Node.js /Express/Rest API) <-- DB Queries --> Database (SQLite)
+
+-- Same - Origin (By default)
+-- Cros - Origin (Implement using framework CORS)
+
+CORS --> Cross - Orgin Resource Sharing
+
+It is a mechanism that allows a backend server to sepcify which different origins are permitted to access its response throough a broswer.
+
+Frontend --> http://localhost:8080/
+Backend --> http://localhost:3000
+
+Authentication and Authorization :
+
+Authentication --> Who are you? Checking an email and passwords during login.
+
+Authorization -->What are you allowed to do? Checking whether a logged-in user can access or delete a particular task.
+
+Authentication happens first. Authorization comes after we know who the user is.
+
+Registration : creating a new  account.
+
+Login : Verifying an existing account.
+
+Logout : Ending login session
+
+Session : Remebering the user's logged-in state.
+
+Middleware : A function that checks a request before it reaches a route.
+
+Protected route : An API that require authetication.
+
+Role-bases access : Permissions based on roles such as admin or students.
+
+Password hashing and session :
+
+Alice
+Students@123 --> Database stored this as plain-text password. Which is not preferred.
+
+Better --> Store a password hash
+$2b$jhhgd44%hgdjwsg@fgvd.......... --> random looking hash
+
+Hashing : one-way tranformation.We dont't decrypt a password hash to recover the orginal password.
+Encrytion : Reversible transformation using a key.
+
+We will use a package --> bcryptjs. It helps us securely hash password and verify them during login.
+
+Session : A seesion  is way for server to remeber a logged-in user across multiple requests.
+Cookie : A cookie is a small set of data stored in user's browser.
+
+Our login Flow :
+User enter username and password --> Backend check the database hash --> 
+Backend create a session --> browser receives Session cookie --> Future requests carry the cookie
+
+we will use the packange --> express-session
+
+npm install bcryptjs express-session
+
+npm list bcryptjs express-session better-sqlite3 cors express
+
+
+------------------
+
+
+Student Task Manager 
+
+Technology Stack 
+
+For Frontened --> HTML, CSS and Javascript
+For Backend --> Node.js and Express
+For Database --> Sqlite with better-Sqlite3.
+For password Security -->  bcryptjs
+For Login session --> express-session
+
+.env --> manage environment configuration and CORS to allows out frontend and backend communication running on diff ports.
+
+Project structre --> 
+frontend files --> public folder
+ -  index.html  for registration and login
+ - dashboard.html --> task management
+ - style.css --> styling the html
+ - auth.js --> authentication related frontend code.
+ - dashboard.js --> taks-related frontend code.
+
+Project root :
+db.js --> databse setup 
+server.js --> backend server and APIs.
+
+.env --> environment configuartion
+.env.exmaple -->copy of .env used for referenece.
+.gitignore --> folders and files that we don;t push in github
+
+README.md --> document out project requirements, implementation, folder structure,technologies, setup and developement process.
+
+
+node_modules
+.db
+.json files 
+Git and Github 
+
+How will use AI .
+
+QUICK REVISION :
+
+HTML  --> creates structure
+CSS  --> CSS controls the design and appearance.
+
+<link   rel = 'stylesheet' href = 'style.css'>
+
+<script src = 'auth.js'  > </script>
+
+Javascript and events 
+
+const button = document.ElementById('add');
+
+button.addEventListener('click', function () {
+    console.log('Button is click ')
+    fetch('post API')
+})
+
+Node.js , Express and APIs
+
+-->  node.js is runtime environment allows js to run outside the browser
+-->  Express is framework for node.js makes easier to create backend serber and APIs
+--> API allows 2 s/w components to communicate through req and res
+
+GET : Read/Retrieve
+POST : Create
+PUT : Update
+DELETE : Delete
+
+PUT /api/task/:id
+
+:id is a route parameter
+/api/task/5 --> referes to taskid 5
+
+SQL Revision 
+
+Students 
+
+id  name    course marks 
+1 Alice     Python  85
+2 Bob       Java    72
+3 Charlie   Python  90
+4 David     Java    60
+
+SELECT * from Students;
+SELECT * from Students where course = 'Python';
+
+-- students whoc course is python and also marks greater than 85
+
+SELECT * from Students where course = 'Python' and marks > 85 ; // and means both conditions must be true
+
+SELECT * from Students where course = 'Python' or marks > 85 ; // or means either condition can be true.
+
+
+SELECT * from Students order by marks DESC;
+
+SELECT count(*) from students ; 4
+
+Students 
+id  name    
+1 Alice    
+2 Bob      
+3 Charlie   
+
+courses
+student_id  course 
+1           Python
+2           Java    
+4           SQL
+
+INNER JOIN:  only mathcing data
+
+SELECT student.name , Courses.course 
+from student inner join Courses on student.id = Courses.student_id;
+
+OUTPUT 
+
+Alice Python
+Bob   Java
+
+
+LEFT JOIN: returns all the data fro  left table and only matching data from right table
+
+SELECT student.name , Courses.course 
+from student letf join Courses on student.id = Courses.student_id;
+
+name	course
+Alice	Python
+Bob	    Java
+Charlie	NULL
+
+
+RIGHT JOIN: returns all the data from  right table and only matching data from left table
+
+SELECT student.name , Courses.course 
+from student right join Courses on student.id = Courses.student_id;
+
+OUTPUT
+
+Alice	Python
+Bob	    Java
+NULL	SQL
+
+FULL OUTER JOIN  : ALL recodrs from both the tables OUTPUT
+
+
+Alice	Python
+Bob	    Java
+Charlie	NULL
+NULL	SQL
+
+QUestion 1
+
+The school wants to display only students who have enrolled in a course.
+--> INNER JOIN
+
+The school wants to display all the students  including who have not enrolled in a course.
+--> LEFT JOIN 
+
+
+Students who have not enrolled any course
+
+select student.id, student.name from student
+LEFT JOIN COURSES  ON student.id = courses 
+where courses.course is  NULL  
+
+
+
+name	course
+Alice	Python
+Bob	    Java
+Charlie	NULL
+
+customers Orders
+
+create table customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(100),
+    city VARCHAR(50)
+
+)
+
+create table orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    amount DECIMAL(10,2),
+    status VARCHAR(30),
+    FOREIGN KEY (customer_id) refereneces customers(customer_id)
+
+INSERT INTO customers (customer_id,customer_name,city) VALUES
+(101, 'ALice', 'Doha'),
+(102, 'Bob', 'Dubai'),
+(103, 'Charlie', 'London'),
+(104, 'David', 'Qatar'),
+
+
+INSERT INTO orders (order_id , customer_id, amount,status) VALUES
+(1001, 101, 500, 'DELIVERED'),
+(1002, 101, 300, 'PENDING'),
+(1003, 102, 700, 'DELIVERED'),
+(10044,103,200, 'CANCELLED'),
+(1005, 103, 300.00, 'PENDING')
+
+
+Authentication and Authorization
+
+GIT and Github
+
+git init -->  initialise local repo
+git status --> checks the changes/modiefied or untracked files
+git add . --> stage changes
+git commit --> save a checkpint/snapshot
+
+git push --> upload the commit to remote repo
+git pull --> Rtrieve and inetgrated remote chnages
+
+git clone -->  copy an existing repo 
+
+Branchh --> seperate the line of developments
+
+Pull Request --> request a review and merge
+
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))" --> This command generates a random and secure secret key.
+
+-----------------------
+
+PROMPTS 
+
+README.md
+
+Act as a senior software developer. Create a concise, professional and beginner-friendly `README.md` for my full-stack project - Student Task Manager.
+
+ Project overview
+A web application where students can register, log in and manage their personal tasks.
+
+Technology stack
+- Frontend: HTML, CSS, JavaScript
+- Backend: Node.js, Express.js
+- Database: SQLite with better-sqlite3
+- Authentication: bcryptjs and express-session
+- Configuration: dotenv
+- CORS: cors
+- Tools: Antigravity, Git and GitHub
+
+Features
+- User registration, login and logout
+- Protected dashboard
+- Add, view, edit and delete tasks
+- Mark tasks as pending or completed
+- Search and filter tasks
+- Dashboard task summary
+
+ Database
+Users:id (Primary Key), name, email, password_hash.
+
+Tasks:id (Primary Key), user_id (Foreign Key), title, description, status, created_at.
+
+Users must only access their own tasks. Use the logged-in session to identify task ownership.
+
+Project structure
+Use this exact structure. Keep all frontend files directly inside `public`.
+
+student-task-manager/
+- public/
+  - index.html
+  - dashboard.html
+  - style.css
+  - auth.js
+  - dashboard.js
+- db.js
+- server.js
+- .env
+- .env.example
+- .gitignore
+- README.md
+- package.json
+- package-lock.json
+
+Include in README
+1. Project description and features.
+2. Technology stack.
+3. Folder structure.
+4. Database design and relationships.
+5. Application workflow (registration to logout).
+6. API endpoints and their purpose:
+   - POST /api/register
+   - POST /api/login
+   - POST /api/logout
+   - GET /api/me
+   - GET /api/tasks
+   - POST /api/tasks
+   - PUT /api/tasks/:id
+   - DELETE /api/tasks/:id
+7. Environment variables: PORT=3000 and SESSION_SECRET.
+8. Installation commands:
+   - npm init -y
+   - npm install express cors better-sqlite3 bcryptjs express-session dotenv
+9. How to start the backend using `node server.js`.
+10. Explain that the frontend runs using Live Server. Its port may differ between computers, so the actual frontend origin must be configured correctly for CORS. Do not hardcode a universal frontend port.
+11. Basic Git and GitHub workflow.
+12. Development phases and testing checklist.
+13. Security considerations.
+
+Constraints
+- Use simple English suitable for beginners.
+- Do not add React, Angular, Vue, MongoDB or extra technologies.
+- Do not create additional files or folders.
+- Do not generate application source code.
+- Clearly mark features as planned, not completed.
+- Keep the README concise and well organised.
+
+Return only the complete Markdown content, ready to save as `README.md`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
