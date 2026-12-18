@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Task Manager — Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="dashboard.js" defer></script>
+  </head>
+  <body class="dashboard-page">
+    <header class="navbar">
+      <div class="container navbar-content">
+        <div class="brand">
+          <h1>Student Task Manager</h1>
+          <p class="welcome-text">
+            Welcome, <span id="user-name">Student</span>
+          </p>
+        </div>
+
+        <button type="button" id="logout-btn" class="btn btn-secondary">
+          Log Out
+        </button>
+      </div>
+    </header>
+
+    <main class="container dashboard-main">
+      <div
+        id="dashboard-message"
+        class="message-box hidden"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <!-- Summary Cards -->
+      <section class="summary-section" aria-label="Task summary">
+        <article class="summary-card card-total">
+          <h2 class="summary-label">Total Tasks</h2>
+          <p id="total-tasks-count" class="summary-value">0</p>
+        </article>
+
+        <article class="summary-card card-pending">
+          <h2 class="summary-label">Pending</h2>
+          <p id="pending-tasks-count" class="summary-value">0</p>
+        </article>
+
+        <article class="summary-card card-in-progress">
+          <h2 class="summary-label">In Progress</h2>
+          <p id="in-progress-tasks-count" class="summary-value">0</p>
+        </article>
+
+        <article class="summary-card card-completed">
+          <h2 class="summary-label">Completed</h2>
+          <p id="completed-tasks-count" class="summary-value">0</p>
+        </article>
+      </section>
+
+      <!-- Add Task Form -->
+      <section class="panel" aria-labelledby="add-task-heading">
+        <h2 id="add-task-heading" class="panel-title">Add New Task</h2>
+
+        <form id="task-form" class="task-form">
+          <div class="form-group">
+            <label for="task-title">Task Title</label>
+            <input
+              type="text"
+              id="task-title"
+              name="title"
+              placeholder="e.g., Complete SQL Assignment"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="task-description">Description</label>
+            <textarea
+              id="task-description"
+              name="description"
+              rows="3"
+              placeholder="Add optional details about this task..."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="task-submit-btn" class="btn btn-primary">
+              Add Task
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Search, Filter & Task List -->
+      <section class="panel" aria-labelledby="task-list-heading">
+        <div class="tasks-header">
+          <h2 id="task-list-heading" class="panel-title">Your Tasks</h2>
+
+          <div class="filter-controls">
+            <div class="form-group compact">
+              <label for="search-input" class="sr-only">Search tasks</label>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search tasks..."
+              />
+            </div>
+
+            <div class="form-group compact">
+              <label for="status-filter" class="sr-only">Filter by status</label>
+              <select id="status-filter">
+                <option value="All">All</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p id="empty-state" class="empty-state">
+          No tasks to display yet. Add your first task above to get started.
+        </p>
+
+        <div id="task-list" class="task-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
