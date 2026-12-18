@@ -43,3 +43,28 @@ A record of the prompts and actions completed in this project so far.
 
 - **Request:** Record all actions that were done in `PROMPTS.md`.
 - **Action:** Created `PROMPTS.md` with this summary of completed steps.
+
+## 9. Create `WORK.md` and Push Remaining Files
+
+- **Request:** Document all completed work in `WORK.md`, then commit and push all files to `main`.
+- **Action:** Created `WORK.md` and pushed commit `4cc61e9` (`server.js`, `PROMPTS.md`, `WORK.md`) to `origin/main`.
+
+## 10. Add User Registration API (`POST /api/register`)
+
+- **Request:** Add `POST /api/register` to `server.js` with validation, duplicate email check, `bcryptjs` hashing, parameterized SQLite insert, and safe JSON responses.
+- **Action:** Implemented `POST /api/register` in `server.js`, explained it section by section, provided `Invoke-RestMethod` and `curl` test commands, and pushed commit `0e5ebb8` to `origin/main`.
+
+## 11. Add User Login API (`POST /api/login`)
+
+- **Request:** Add `POST /api/login` to `server.js` using `bcrypt.compare()`, `req.session.regenerate()`, and `req.session.userId`.
+- **Action:** Implemented `POST /api/login` in `server.js`, updated `WORK.md`, and pushed commits `11c7ef7` and `7035654` to `origin/main`.
+
+## 12. Configure Git & GitHub CLI Workflow
+
+- **Request:** Integrate `https://github.com/spmaniusa-hub` for future repositories (including Intel Mac setup for `gh`).
+- **Action:** Set `git config --global init.defaultBranch main`, created `/Users/manisubramanian/Documents/GitHub/AGENTS.md`, and verified `gh` CLI (`2.108.0`) authentication for `spmaniusa-hub`.
+
+## 13. Improve Login & Add `GET /api/me` and `POST /api/logout`
+
+- **Request:** Add `req.session.save()` to `POST /api/login`, create `GET /api/me`, and create `POST /api/logout` in `server.js`.
+- **Action:** Updated `POST /api/login` and implemented `GET /api/me` and `POST /api/logout` in `server.js`, then updated `WORK.md` and `PROMPTS.md`.

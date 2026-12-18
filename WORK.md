@@ -52,8 +52,16 @@ This document summarizes all technical work completed so far in the `student-tas
     - Validates `email` and `password` (strings, non-empty) and trims/lowercases `email`
     - Looks up user in `Users` via parameterized `db.prepare()` query (`401` if not found)
     - Verifies password with `await bcrypt.compare(password, user.password_hash)` (`401` if invalid)
-    - Calls `req.session.regenerate()` before setting `req.session.userId = user.id`
+    - Calls `req.session.regenerate()` before setting `req.session.userId = user.id` and `req.session.save()` before responding
     - Returns `200` with `user` (`id`, `name`, `email`) without `password` or `password_hash`
+  - Added `GET /api/me` in `server.js`:
+    - Checks `req.session.userId` (`401` if missing)
+    - Fetches `id`, `name`, and `email` from `Users` using a parameterized query (never `password_hash`)
+    - Destroys the session and returns `401` if the user no longer exists
+  - Added `POST /api/logout` in `server.js`:
+    - Destroys the server session via `req.session.destroy()`
+    - Clears the `connect.sid` cookie with matching `httpOnly`, `sameSite`, and `secure` options
+    - Returns `200` with a logout confirmation message
   - Configured `app.listen` on `process.env.PORT || 3000` with a startup console log
 
 ---
@@ -66,6 +74,8 @@ This document summarizes all technical work completed so far in the `student-tas
   - `920754c` — Initial commit (14 files including `README.md`, `db.js`, `README_Somya.md`, `notes.txt`, `notes1.txt`, `package.json`, `public/*`, etc.)
   - `4cc61e9` — Added `server.js`, `PROMPTS.md`, and `WORK.md`
   - `0e5ebb8` — Added user registration API (`server.js`, `PROMPTS.md`)
+  - `11c7ef7` — Added user login API and updated `WORK.md`
+  - `7035654` — Formatted `WORK.md`
 
 ---
 
@@ -74,4 +84,4 @@ This document summarizes all technical work completed so far in the `student-tas
 - Created `PROMPTS.md` recording the sequence of prompts and actions taken
 - Created `WORK.md` summarizing all completed deliverables
 
-> **Note:** The latest `POST /api/login` additions in `server.js` and this `WORK.md` update have not yet been committed or pushed to GitHub.
+> **Note:** The latest `server.js` updates (`req.session.save()`, `GET /api/me`, `POST /api/logout`) and the `PROMPTS.md` / `WORK.md` updates have not yet been committed or pushed to GitHub.
