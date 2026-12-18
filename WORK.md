@@ -62,6 +62,21 @@ This document summarizes all technical work completed so far in the `student-tas
     - Destroys the server session via `req.session.destroy()`
     - Clears the `connect.sid` cookie with matching `httpOnly`, `sameSite`, and `secure` options
     - Returns `200` with a logout confirmation message
+  - Added `POST /api/tasks` in `server.js`:
+    - Requires an active session (`req.session.userId`, returning `401` if not logged in)
+    - Supports both single-task (`{ title, description }`) and multi-task (`{ tasks: [...] }`) creation
+    - Validates non-empty `title`, optional string `description`, and trims both via `validateTaskInput`
+    - Uses `db.transaction(...)` when inserting multiple tasks so all succeed or all roll back
+    - Uses SQLite's default `'Pending'` status and returns `201` with the created task(s)
+  - Added `GET /api/tasks` in `server.js`:
+    - Requires an active session (`401` if not logged in)
+    - Fetches only tasks belonging to `req.session.userId` sorted newest first (`ORDER BY created_at DESC, id DESC`)
+    - Returns `200` with `{ tasks }` (or `{ tasks: [] }` when empty)
+  - Added `PUT /api/tasks/:id` in `server.js`:
+    - Requires an active session (`401` if not logged in) and validates `req.params.id` as a positive integer (`400` if invalid)
+    - Validates `title`, `description`, and `status` (`Pending`, `In Progress`, or `Completed`)
+    - Updates only when both `id` and `user_id` match (`404` if not found or owned by another user)
+    - Returns `200` with the updated task
   - Configured `app.listen` on `process.env.PORT || 3000` with a startup console log
 
 ---
@@ -84,4 +99,4 @@ This document summarizes all technical work completed so far in the `student-tas
 - Created `PROMPTS.md` recording the sequence of prompts and actions taken
 - Created `WORK.md` summarizing all completed deliverables
 
-> **Note:** The latest `server.js` updates (`req.session.save()`, `GET /api/me`, `POST /api/logout`) and the `PROMPTS.md` / `WORK.md` updates have not yet been committed or pushed to GitHub.
+> **Note:** The latest `server.js` updates (`req.session.save()`, `GET /api/me`, `POST /api/logout`, `POST /api/tasks`, `GET /api/tasks`, `PUT /api/tasks/:id`) and the `PROMPTS.md` / `WORK.md` updates have not yet been committed or pushed to GitHub.

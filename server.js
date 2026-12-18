@@ -265,6 +265,221 @@ app.post('/api/logout', (req, res) => {
   });
 });
 
+// Helper to validate and clean a single task object
+function validateTaskInput(task) {
+  if (!task || typeof task !== 'object') {
+    return { error: 'Each task must be an object.' };
+  }
+
+  if (typeof task.title !== 'string' || !task.title.trim()) {
+    return { error: 'Task title is required and cannot be empty.' };
+  }
+
+  if (
+    task.description !== undefined &&
+    task.description !== null &&
+    typeof task.description !== 'string'
+  ) {
+    return { error: 'Task description must be a string.' };
+  }
+
+  return {
+    title: task.title.trim(),
+    description: typeof task.description === 'string' ? task.description.trim() : null
+  };
+}
+
+// Add one or multiple tasks route
+app.post('/api/tasks', (req, res) => {
+  try {
+    // Check if the user is logged in
+    if (!req.session.userId) {
+      return res.status(401).json({
+        message: 'Not authenticated. Please log in.'
+      });
+    }
+
+    const body = req.body || {};
+    const insertStmt = db.prepare(
+      'INSERT INTO Tasks (user_id, title, description) VALUES (?, ?, ?)'
+    );
+    const selectStmt = db.prepare(
+      'SELECT id, user_id, title, description, status, created_at FROM Tasks WHERE id = ?'
+    );
+
+    // Handle multiple tasks when "tasks" is provided
+    if (body.tasks !== undefined) {
+      if (!Array.isArray(body.tasks) || body.tasks.length === 0) {
+        return res.status(400).json({
+          message: 'Please provide a non-empty array of tasks.'
+        });
+      }
+
+      // Validate every task before inserting
+      const cleanTasks = [];
+      for (let i = 0; i < body.tasks.length; i++) {
+        const validated = validateTaskInput(body.tasks[i]);
+        if (validated.error) {
+          return res.status(400).json({
+            message: `Task at index ${i}: ${validated.error}`
+          });
+        }
+        cleanTasks.push(validated);
+      }
+
+      // Insert all tasks inside a transaction (all succeed or all roll back)
+      const insertMany = db.transaction((items) => {
+        const created = [];
+        for (const item of items) {
+          const result = insertStmt.run(req.session.userId, item.title, item.description);
+          created.push(selectStmt.get(result.lastInsertRowid));
+        }
+        return created;
+      });
+
+      const createdTasks = insertMany(cleanTasks);
+
+      return res.status(201).json({
+        message: 'Tasks created successfully.',
+        tasks: createdTasks
+      });
+    }
+
+    // Handle a single task request
+    const validated = validateTaskInput(body);
+    if (validated.error) {
+      return res.status(400).json({
+        message: validated.error
+      });
+    }
+
+    const result = insertStmt.run(
+      req.session.userId,
+      validated.title,
+      validated.description
+    );
+    const newTask = selectStmt.get(result.lastInsertRowid);
+
+    return res.status(201).json({
+      message: 'Task created successfully.',
+      task: newTask
+    });
+  } catch (error) {
+    console.error('Create task error:', error);
+    return res.status(500).json({
+      message: 'An unexpected server error occurred.'
+    });
+  }
+});
+
+// Get all tasks for the logged-in user (newest first)
+app.get('/api/tasks', (req, res) => {
+  try {
+    // Check if the user is logged in
+    if (!req.session.userId) {
+      return res.status(401).json({
+        message: 'Not authenticated. Please log in.'
+      });
+    }
+
+    // Fetch only tasks owned by the logged-in user, sorted newest first
+    const tasks = db
+      .prepare(
+        'SELECT id, user_id, title, description, status, created_at FROM Tasks WHERE user_id = ? ORDER BY created_at DESC, id DESC'
+      )
+      .all(req.session.userId);
+
+    return res.status(200).json({ tasks });
+  } catch (error) {
+    console.error('Get tasks error:', error);
+    return res.status(500).json({
+      message: 'An unexpected server error occurred.'
+    });
+  }
+});
+
+// Allowed status values for updating a task
+const ALLOWED_STATUSES = ['Pending', 'In Progress', 'Completed'];
+
+// Update one task owned by the logged-in user
+app.put('/api/tasks/:id', (req, res) => {
+  try {
+    // Check if the user is logged in
+    if (!req.session.userId) {
+      return res.status(401).json({
+        message: 'Not authenticated. Please log in.'
+      });
+    }
+
+    // Validate that the task ID in the URL is a positive integer
+    const taskId = Number(req.params.id);
+    if (!Number.isInteger(taskId) || taskId <= 0) {
+      return res.status(400).json({
+        message: 'Invalid task ID.'
+      });
+    }
+
+    const body = req.body || {};
+
+    // Reuse task input validation for title and description
+    const validated = validateTaskInput(body);
+    if (validated.error) {
+      return res.status(400).json({
+        message: validated.error
+      });
+    }
+
+    // Validate that status is one of the three allowed values
+    if (
+      typeof body.status !== 'string' ||
+      !ALLOWED_STATUSES.includes(body.status.trim())
+    ) {
+      return res.status(400).json({
+        message: 'Status must be Pending, In Progress, or Completed.'
+      });
+    }
+
+    const cleanStatus = body.status.trim();
+
+    // Update only if both task ID and logged-in user ID match
+    const result = db
+      .prepare(
+        'UPDATE Tasks SET title = ?, description = ?, status = ? WHERE id = ? AND user_id = ?'
+      )
+      .run(
+        validated.title,
+        validated.description,
+        cleanStatus,
+        taskId,
+        req.session.userId
+      );
+
+    // If no row was updated, the task does not exist or belongs to another user
+    if (result.changes === 0) {
+      return res.status(404).json({
+        message: 'Task not found.'
+      });
+    }
+
+    // Fetch and return the updated task
+    const updatedTask = db
+      .prepare(
+        'SELECT id, user_id, title, description, status, created_at FROM Tasks WHERE id = ? AND user_id = ?'
+      )
+      .get(taskId, req.session.userId);
+
+    return res.status(200).json({
+      message: 'Task updated successfully.',
+      task: updatedTask
+    });
+  } catch (error) {
+    console.error('Update task error:', error);
+    return res.status(500).json({
+      message: 'An unexpected server error occurred.'
+    });
+  }
+});
+
 // Start the server
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);

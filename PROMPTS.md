@@ -68,3 +68,13 @@ A record of the prompts and actions completed in this project so far.
 
 - **Request:** Add `req.session.save()` to `POST /api/login`, create `GET /api/me`, and create `POST /api/logout` in `server.js`.
 - **Action:** Updated `POST /api/login` and implemented `GET /api/me` and `POST /api/logout` in `server.js`, then updated `WORK.md` and `PROMPTS.md`.
+
+## 14. Add & Extend `POST /api/tasks` (Single & Multiple Tasks)
+
+- **Request:** Implement `POST /api/tasks` for creating a single task, then extend it to support both single-task and multi-task (`tasks` array) creation with a SQLite transaction.
+- **Action:** Added `validateTaskInput` and `POST /api/tasks` in `server.js` using `db.transaction(...)` for multi-task inserts, and provided example Postman JSON bodies.
+
+## 15. Add `GET /api/tasks` and `PUT /api/tasks/:id`
+
+- **Request:** Implement `GET /api/tasks` (user-scoped, newest first) and `PUT /api/tasks/:id` (update `title`, `description`, and `status` in `Pending`, `In Progress`, `Completed` with ownership check).
+- **Action:** Implemented both endpoints in `server.js`, explained `req.params.id` and provided Postman test examples, then updated `WORK.md` and `PROMPTS.md`.
