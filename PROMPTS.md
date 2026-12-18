@@ -78,3 +78,33 @@ A record of the prompts and actions completed in this project so far.
 
 - **Request:** Implement `GET /api/tasks` (user-scoped, newest first) and `PUT /api/tasks/:id` (update `title`, `description`, and `status` in `Pending`, `In Progress`, `Completed` with ownership check).
 - **Action:** Implemented both endpoints in `server.js`, explained `req.params.id` and provided Postman test examples, then updated `WORK.md` and `PROMPTS.md`.
+
+## 16. Add `DELETE /api/tasks/:id`
+
+- **Request:** Implement the final backend API (`DELETE /api/tasks/:id`) with session authentication, positive integer ID validation, and ownership check.
+- **Action:** Added `DELETE /api/tasks/:id` to `server.js`, verified syntax with `node -c`, and explained its expected request and responses.
+
+## 17. Create Frontend HTML & CSS
+
+- **Request:** Create/update `public/index.html`, `public/dashboard.html`, and `public/style.css` without inline CSS/JS or creating `auth.js`/`dashboard.js` yet.
+- **Action:** Built semantic HTML for the auth page and dashboard, created the shared responsive stylesheet with distinct status badge colors, explained the structure and CSS classes, and updated `WORK.md` and `PROMPTS.md`.
+
+## 18. Create Frontend JavaScript (`public/auth.js`, `public/dashboard.js`)
+
+- **Request:** Implement `public/auth.js` and `public/dashboard.js` using `credentials: "include"`, safe DOM rendering, inline task editing, search/filter, summary counts, and logout.
+- **Action:** Created both JS files matching the exact kebab-case HTML IDs and `GET /api/tasks` response format (`data.tasks`), and noted the ID differences vs. the prompt.
+
+## 19. Project Review & CORS Alignment
+
+- **Request:** Review the entire project and provide a testing plan; fix the CORS origin mismatch for Live Server.
+- **Action:** Inspected all files, reported the CORS mismatch and non-blocking improvements, and updated `FRONTEND_ORIGIN` in `server.js` to allow `['http://127.0.0.1:5500', 'http://localhost:5500']` for Live Server.
+
+## 20. Add Forgot Password / Reset Password
+
+- **Request:** Add forgot password and reset password functionality.
+- **Action:** Added `PasswordResets` table to `db.js`, implemented `POST /api/forgot-password` and `POST /api/reset-password` in `server.js` using built-in `crypto` (SHA-256 hashed one-time tokens with 15-minute expiry, console-logged for local dev), and added the forms to `public/index.html`, `public/style.css`, and `public/auth.js`. Confirmed login works with the new password via `http://localhost:5500/...`.
+
+## 21. Update Docs & Push to GitHub
+
+- **Request:** Update the `.md` files and push the latest changes to GitHub.
+- **Action:** Updated `WORK.md` and `PROMPTS.md`, committed all changes, and pushed to `origin/main`.

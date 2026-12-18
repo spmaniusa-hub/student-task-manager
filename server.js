@@ -4,13 +4,14 @@ const express = require('express');
 const cors = require('cors');
 const session = require('express-session');
 const bcrypt = require('bcryptjs');
+const crypto = require('crypto');
 const db = require('./db');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8080;
 
 // Update this origin/port if VS Code Live Server runs on a different port on your computer
-const FRONTEND_ORIGIN = 'http://127.0.0.1:5500';
+const FRONTEND_ORIGIN = ['http://127.0.0.1:5500', 'http://localhost:5500'];
 
 // Middleware (configured before routes)
 app.use(
@@ -263,6 +264,133 @@ app.post('/api/logout', (req, res) => {
       message: 'Logout successful.'
     });
   });
+});
+
+// Forgot password route (generates a one-time reset token logged to the server console)
+app.post('/api/forgot-password', (req, res) => {
+  try {
+    const { email } = req.body || {};
+
+    if (typeof email !== 'string' || !email.trim()) {
+      return res.status(400).json({
+        message: 'Email is required.'
+      });
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(cleanEmail)) {
+      return res.status(400).json({
+        message: 'Please provide a valid email address.'
+      });
+    }
+
+    const user = db
+      .prepare('SELECT id, email FROM Users WHERE email = ?')
+      .get(cleanEmail);
+
+    if (user) {
+      // Invalidate any previous unused reset tokens for this user
+      db.prepare('UPDATE PasswordResets SET used = 1 WHERE user_id = ? AND used = 0').run(
+        user.id
+      );
+
+      // Generate a secure random token and store only its SHA-256 hash
+      const resetToken = crypto.randomBytes(24).toString('hex');
+      const tokenHash = crypto
+        .createHash('sha256')
+        .update(resetToken)
+        .digest('hex');
+
+      // Token expires in 15 minutes
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+
+      db.prepare(
+        'INSERT INTO PasswordResets (user_id, token_hash, expires_at) VALUES (?, ?, ?)'
+      ).run(user.id, tokenHash, expiresAt);
+
+      // Local development delivery (replace with an email service in production)
+      console.log('--- Password Reset Token (valid for 15 minutes) ---');
+      console.log(`Email: ${user.email}`);
+      console.log(`Token: ${resetToken}`);
+      console.log('---------------------------------------------------');
+    }
+
+    // Always return a generic message so account existence is not exposed
+    return res.status(200).json({
+      message:
+        'If an account with that email exists, a reset token has been generated. Check the server terminal to copy it.'
+    });
+  } catch (error) {
+    console.error('Forgot password error:', error);
+    return res.status(500).json({
+      message: 'An unexpected server error occurred.'
+    });
+  }
+});
+
+// Reset password route (verifies one-time token and updates password_hash)
+app.post('/api/reset-password', async (req, res) => {
+  try {
+    const { token, newPassword } = req.body || {};
+
+    if (typeof token !== 'string' || !token.trim()) {
+      return res.status(400).json({
+        message: 'Reset token is required.'
+      });
+    }
+
+    if (typeof newPassword !== 'string' || newPassword.length < 8) {
+      return res.status(400).json({
+        message: 'New password must be at least 8 characters long.'
+      });
+    }
+
+    const tokenHash = crypto
+      .createHash('sha256')
+      .update(token.trim())
+      .digest('hex');
+
+    const resetRow = db
+      .prepare(
+        'SELECT id, user_id, expires_at, used FROM PasswordResets WHERE token_hash = ?'
+      )
+      .get(tokenHash);
+
+    if (
+      !resetRow ||
+      resetRow.used !== 0 ||
+      new Date(resetRow.expires_at).getTime() <= Date.now()
+    ) {
+      return res.status(400).json({
+        message: 'Invalid or expired reset token.'
+      });
+    }
+
+    const newPasswordHash = await bcrypt.hash(newPassword, 10);
+
+    // Update password and mark token(s) used atomically
+    const resetTransaction = db.transaction(() => {
+      db.prepare('UPDATE Users SET password_hash = ? WHERE id = ?').run(
+        newPasswordHash,
+        resetRow.user_id
+      );
+      db.prepare('UPDATE PasswordResets SET used = 1 WHERE user_id = ?').run(
+        resetRow.user_id
+      );
+    });
+
+    resetTransaction();
+
+    return res.status(200).json({
+      message: 'Password reset successfully. You can now log in.'
+    });
+  } catch (error) {
+    console.error('Reset password error:', error);
+    return res.status(500).json({
+      message: 'An unexpected server error occurred.'
+    });
+  }
 });
 
 // Helper to validate and clean a single task object

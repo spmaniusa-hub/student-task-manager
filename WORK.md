@@ -77,11 +77,59 @@ This document summarizes all technical work completed so far in the `student-tas
     - Validates `title`, `description`, and `status` (`Pending`, `In Progress`, or `Completed`)
     - Updates only when both `id` and `user_id` match (`404` if not found or owned by another user)
     - Returns `200` with the updated task
+  - Added `DELETE /api/tasks/:id` in `server.js`:
+    - Requires an active session (`401` if not logged in) and validates `req.params.id` as a positive integer (`400` if invalid)
+    - Deletes only when both `id` and `user_id` match (`404` if not found or owned by another user)
+    - Returns `200` with `{ message: 'Task deleted successfully.' }`
   - Configured `app.listen` on `process.env.PORT || 3000` with a startup console log
 
 ---
 
-## 4. Version Control & GitHub Push
+## 4. Frontend HTML & CSS (`public/`)
+
+- Created `public/index.html` (Authentication page):
+  - Branding, Login/Register tab toggle buttons, shared message banner (`#auth-message`)
+  - Login form (`#login-form`) and Registration form (`#register-form`, hidden by default)
+  - Linked to `style.css` and `auth.js` (`defer`) with no inline CSS or JS
+- Updated `public/dashboard.html` (Dashboard page):
+  - Navbar with welcome placeholder (`#user-name`) and logout button (`#logout-btn`)
+  - Four summary cards (`#total-tasks-count`, `#pending-tasks-count`, `#in-progress-tasks-count`, `#completed-tasks-count`)
+  - Add Task form (`#task-form`), search input (`#search-input`), status filter (`#status-filter`), empty state (`#empty-state`), and task list container (`#task-list`)
+  - Linked to `style.css` and `dashboard.js` (`defer`) with no inline CSS or JS
+- Updated `public/style.css` (Shared stylesheet):
+  - CSS variables for consistent colors, typography, cards, forms, buttons, and message banners
+  - Distinct status badge styles (`status-pending`, `status-in-progress`, `status-completed`)
+  - Responsive layout breakpoints for tablet (`900px`) and mobile (`600px`)
+  - Added `.auth-links` and `.link-btn` styles for Forgot Password / Back to Login links
+
+---
+
+## 5. Frontend JavaScript (`public/auth.js`, `public/dashboard.js`)
+
+- Created `public/auth.js`:
+  - Tab switching across Login, Register, Forgot Password, and Reset Password views
+  - Form handlers for `POST /api/register`, `POST /api/login`, `POST /api/forgot-password`, and `POST /api/reset-password`
+  - Uses `credentials: 'include'` on all requests and redirects to `dashboard.html` on login
+- Created `public/dashboard.js`:
+  - Session check via `GET /api/me` (redirects to `index.html` if unauthenticated)
+  - Task CRUD via `GET /api/tasks`, `POST /api/tasks`, `PUT /api/tasks/:id` (inline edit form), and `DELETE /api/tasks/:id` (with confirmation)
+  - Safe DOM rendering with `textContent` and `document.createElement` (no unsafe `innerHTML`)
+  - Live search, combined status filtering (`All`, `Pending`, `In Progress`, `Completed`), summary card counts, and `POST /api/logout`
+
+---
+
+## 6. Forgot Password & Reset Password
+
+- Added `PasswordResets` table in `db.js` (`id`, `user_id`, `token_hash`, `expires_at`, `used`, `created_at`)
+- Added `POST /api/forgot-password` and `POST /api/reset-password` in `server.js` using Node's built-in `crypto` module:
+  - Generates a one-time random token, stores only its SHA-256 hash with a 15-minute expiry, and logs the token to the server terminal for local development
+  - Validates the token, hashes the new password with `bcryptjs`, and updates `Users.password_hash` while marking the token used inside a SQLite transaction
+- Added Forgot Password and Reset Password forms to `public/index.html` and wired them up in `public/auth.js`
+- Verified CORS allows Live Server on port `5500` (`['http://127.0.0.1:5500', 'http://localhost:5500']`) and confirmed end-to-end login/reset works via `http://localhost:5500/...`
+
+---
+
+## 7. Version Control & GitHub Push
 
 - Added remote `origin` pointing to `https://github.com/spmaniusa-hub/student-task-manager.git`
 - Verified `.gitignore` excludes `node_modules/`, `.env`, and `*.db`
@@ -94,9 +142,7 @@ This document summarizes all technical work completed so far in the `student-tas
 
 ---
 
-## 5. Activity & Work Logs (`PROMPTS.md`, `WORK.md`)
+## 8. Activity & Work Logs (`PROMPTS.md`, `WORK.md`)
 
 - Created `PROMPTS.md` recording the sequence of prompts and actions taken
 - Created `WORK.md` summarizing all completed deliverables
-
-> **Note:** The latest `server.js` updates (`req.session.save()`, `GET /api/me`, `POST /api/logout`, `POST /api/tasks`, `GET /api/tasks`, `PUT /api/tasks/:id`) and the `PROMPTS.md` / `WORK.md` updates have not yet been committed or pushed to GitHub.

@@ -34,6 +34,19 @@ db.exec(`
   );
 `);
 
-console.log('Database tables (Users, Tasks) are ready.');
+// Create PasswordResets table
+db.exec(`
+  CREATE TABLE IF NOT EXISTS PasswordResets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    token_hash TEXT NOT NULL,
+    expires_at DATETIME NOT NULL,
+    used INTEGER NOT NULL DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES Users(id)
+  );
+`);
+
+console.log('Database tables (Users, Tasks, PasswordResets) are ready.');
 
 module.exports = db;
